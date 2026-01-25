@@ -1,5 +1,5 @@
 import { Entity, Column } from 'typeorm';
-import { BaseEntity } from '../common/base-entity';
+import { BaseEntity } from './common/base-entity';
 
 @Entity('books')
 export class BookEntity extends BaseEntity {

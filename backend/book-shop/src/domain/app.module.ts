@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
 import { BooksController } from './controllers/books.controller';
-import { ListBooksQueryHandler } from 'src/application/books/queries/list/list-books';
+import { ListBooksQueryHandler } from 'src/application/books/queries/list/list-books-query';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserEntity } from 'src/core/entities/user-entity';
 import { BookEntity } from 'src/core/entities/book-entity';
+import { CreateBookCommandHandler } from 'src/application/books/commands/create/create-book-command';
 
 @Module({
   imports: [
@@ -20,6 +21,6 @@ import { BookEntity } from 'src/core/entities/book-entity';
     TypeOrmModule.forFeature([BookEntity, UserEntity]),
   ],
   controllers: [BooksController],
-  providers: [ListBooksQueryHandler],
+  providers: [ListBooksQueryHandler, CreateBookCommandHandler],
 })
 export class AppModule {}
