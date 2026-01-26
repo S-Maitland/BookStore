@@ -7,31 +7,50 @@ import { BookEntity } from "src/core/entities/book-entity";
 import { DataSource } from "typeorm";
 
 export class SoftDeleteBookCommand {
-    @ApiProperty({ description: 'The ID of the book to soft delete' })
-    @IsNumber()
-    @IsNotEmpty()
-    id: number;
+  @ApiProperty({ description: 'The ID of the book to soft delete' })
+  @IsNumber()
+  @IsNotEmpty()
+  id: number;
 }
 
 @Injectable({
-    scope: Scope.REQUEST,
+  scope: Scope.REQUEST,
 })
 export class SoftDeleteBookCommandHandler implements RequestHandler<SoftDeleteBookCommand> {
-    constructor(private readonly dataSource: DataSource) { }
+  constructor(private readonly dataSource: DataSource) { }
 
-    async handle(request: SoftDeleteBookCommand): Promise<AppResponse> {
-        const book = await this.dataSource.getRepository(BookEntity).softDelete(request.id);
+  async handle(request: SoftDeleteBookCommand): Promise<AppResponse> {
+    const book = await this.dataSource
+      .getRepository(BookEntity)
+      .createQueryBuilder()
+      .where('id = :id', { id: request.id })
+      .getOne();
 
-        if (!book) {
-            return {
-                status: 404,
-                message: 'Book not found',
-            }
-        }
-
-        return {
-            status: 200,
-            message: 'Book soft deleted successfully',
-        }
+    if (!book) {
+      return {
+        status: 404,
+        message: 'Book not found',
+      }
     }
+
+    if (book.isSoftDeleted) {
+      return {
+        status: 400,
+        message: `${book.title} is already soft deleted`,
+      }
+    }
+
+    await this.dataSource
+      .getRepository(BookEntity)
+      .createQueryBuilder()
+      .update()
+      .set({ isSoftDeleted: true })
+      .where('id = :id', { id: request.id })
+      .execute();
+
+    return {
+      status: 200,
+      message: 'Book soft deleted successfully',
+    }
+  }
 }

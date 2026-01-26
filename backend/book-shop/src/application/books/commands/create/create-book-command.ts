@@ -7,22 +7,22 @@ import { BookEntity } from 'src/core/entities/book-entity';
 import { DataSource } from 'typeorm';
 
 export class CreateBookCommand {
-  @ApiProperty({ description: 'The title of the book' })
+  @ApiProperty({ description: 'The title of the book', required: true })
   @IsString()
   @IsNotEmpty()
   title: string;
 
-  @ApiProperty({ description: 'The author of the book' })
+  @ApiProperty({ description: 'The author of the book', required: true })
   @IsString()
   @IsNotEmpty()
   author: string;
 
-  @ApiProperty({ description: 'The price of the book' })
+  @ApiProperty({ description: 'The price of the book', required: true })
   @IsNumber()
   @IsNotEmpty()
   price: number;
 
-  @ApiProperty({ description: 'The description of the book' })
+  @ApiProperty({ description: 'The description of the book', required: false })
   @IsString()
   @IsNotEmpty()
   description: string;

@@ -7,7 +7,9 @@ import { BookEntity } from 'src/core/entities/book-entity';
 import { CreateBookCommandHandler } from 'src/application/books/commands/create/create-book-command';
 import { GetBookByIdQueryHandler } from 'src/application/books/queries/get-by-id/get-book-by-id-query';
 import { SoftDeleteBookCommandHandler } from 'src/application/books/commands/soft-delete/soft-delete-book-command';
-import { RecoverDeletedBookCommandHandler } from 'src/application/books/commands/recover/recover-deleted-book-command';
+import { RecoverBookCommandHandler } from 'src/application/books/commands/recover/recover-book-command';
+import { HardDeleteBookCommandHandler } from 'src/application/books/commands/hard-delete/hard-delete-book-command';
+import { UpdateBookCommandHandler } from 'src/application/books/commands/update/update-book-command';
 
 @Module({
   imports: [
@@ -32,6 +34,9 @@ import { RecoverDeletedBookCommandHandler } from 'src/application/books/commands
     GetBookByIdQueryHandler,
     CreateBookCommandHandler,
     SoftDeleteBookCommandHandler,
-    RecoverDeletedBookCommandHandler],
+    RecoverBookCommandHandler,
+    HardDeleteBookCommandHandler,
+    UpdateBookCommandHandler
+  ],
 })
 export class AppModule { }

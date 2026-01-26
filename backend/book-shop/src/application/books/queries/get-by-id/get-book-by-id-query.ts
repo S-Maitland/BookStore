@@ -27,7 +27,9 @@ export class GetBookByIdQueryHandler implements ContentRequestHandler<
   ): Promise<AppResponseContent<BookEntity>> {
     const book = await this.dataSource
       .getRepository(BookEntity)
-      .findOneBy({ id: request.id });
+      .createQueryBuilder()
+      .where('id = :id', { id: request.id })
+      .getOne();
 
     console.log("request", request);
 
