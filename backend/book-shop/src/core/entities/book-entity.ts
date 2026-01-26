@@ -1,4 +1,4 @@
-import { Entity, Column } from 'typeorm';
+import { Entity, Column, DeleteDateColumn } from 'typeorm';
 import { BaseEntity } from './common/base-entity';
 
 @Entity('books')
@@ -14,4 +14,7 @@ export class BookEntity extends BaseEntity {
 
   @Column('text')
   description: string;
+
+  @DeleteDateColumn({ nullable: true })
+  deletedAt: Date;
 }

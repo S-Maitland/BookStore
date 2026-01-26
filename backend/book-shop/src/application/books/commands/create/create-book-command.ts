@@ -36,8 +36,6 @@ export class CreateBookCommandHandler implements RequestHandler<CreateBookComman
   constructor(private readonly dataSource: DataSource) { }
 
   async handle(request: CreateBookCommand): Promise<AppResponse> {
-    console.log(request);
-
     await this.dataSource.createQueryBuilder().insert().into(BookEntity).values([
       {
         title: request.title,
